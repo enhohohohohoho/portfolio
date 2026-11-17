@@ -1,15 +1,18 @@
 /* OTHER 페이지: 모니터 속 사이트 영상 넘기기 */
 (function () {
-  // 영상 목록 (파일을 assets/other/ 에 넣으면 됩니다)
+  // 영상 목록 (assets/other/2025/)
   var videos = [
-    'assets/other/site-01.mp4',
-    'assets/other/site-02.mp4',
-    'assets/other/site-03.mp4',
-    'assets/other/site-04.mp4',
-    'assets/other/site-05.mp4',
-    'assets/other/site-06.mp4',
-    'assets/other/site-07.mp4'
+    'assets/other/2025/other_01.mp4',
+    'assets/other/2025/other_02.mp4',
+    'assets/other/2025/other_03.mp4',
+    'assets/other/2025/other_04.mp4',
+    'assets/other/2025/other_05.mp4',
+    'assets/other/2025/other_06.mp4',
+    'assets/other/2025/other_07.mp4'
   ];
+
+  // 영상마다 첫 장면 이미지 (영상 받는 동안 먼저 보여줌)
+  var posters = videos.map(function (v) { return v.replace('.mp4', '_poster.webp'); });
 
   var video = document.getElementById('siteVideo');
   var placeholder = document.getElementById('screenPlaceholder');
@@ -38,19 +41,18 @@
       dot.setAttribute('aria-selected', j === current);
     });
 
-    // 영상이 아직 없으면 흰 화면 + 번호 표시
-    placeholder.textContent = pad(current + 1) + ' / ' + pad(videos.length);
-    placeholder.hidden = false;
-    video.classList.remove('is-ready');
+    placeholder.hidden = true;
 
+    video.poster = posters[current];
     video.src = videos[current];
     var p = video.play();
     if (p && p.catch) p.catch(function () {});
   }
 
-  video.addEventListener('loadeddata', function () {
-    placeholder.hidden = true;
-    video.classList.add('is-ready');
+  // 영상 파일을 못 불러오면 번호 표시
+  video.addEventListener('error', function () {
+    placeholder.textContent = pad(current + 1) + ' / ' + pad(videos.length);
+    placeholder.hidden = false;
   });
 
   document.getElementById('prevBtn').addEventListener('click', function () { show(current - 1); });

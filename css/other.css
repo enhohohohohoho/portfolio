@@ -98,11 +98,7 @@ body.theme-other { position: relative; min-height: 100vh; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.3s;
 }
-
-.monitor-screen video.is-ready { opacity: 1; }
 
 .screen-placeholder {
   position: absolute;
@@ -115,6 +111,8 @@ body.theme-other { position: relative; min-height: 100vh; }
   letter-spacing: 0.1em;
   color: #c8c8c8;
 }
+
+.screen-placeholder[hidden] { display: none; }
 
 /* ----- 영상 순서 동그라미 ----- */
 .dots {
