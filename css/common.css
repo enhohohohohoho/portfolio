@@ -115,9 +115,13 @@ body {
   background: var(--sub-bg);
 }
 
+.submenu a { transition: background-color 0.12s, color 0.12s; }
+
+/* 하위 칸 호버: 진회색 칸 + 빨간 글자 */
 .submenu a:hover,
 .submenu a:focus-visible {
   color: var(--red);
+  background: #333;
   outline: none;
 }
 
