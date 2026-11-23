@@ -6,7 +6,7 @@
 <title>How Do I Kill A Mosquito,,, — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;1,500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@1,700&family=Ubuntu:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/common.css" />
 <link rel="stylesheet" href="css/project.css" />
 </head>
@@ -21,15 +21,11 @@
 
   <div class="project-info">
     <h1 class="project-title">How Do I Kill A Mosquito,,,</h1>
-    <p class="project-year">2025</p>
+    <p class="project-year">2026 | 1:18</p>
 
-    <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="desc" aria-label="설명 펼치기"
-            onclick="const open = this.getAttribute('aria-expanded') === 'true'; this.setAttribute('aria-expanded', !open); document.getElementById('desc').hidden = open;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
-    </button>
-
-    <div class="project-desc" id="desc" hidden>
-      <p>작품 설명을 여기에 적어주세요.</p>
+    <div class="project-desc" id="desc">
+      <p lang="en">A dark comedy animation that portrays a life holed up in one's room, living off family, as that of a blood-sucking mosquito.</p>
+      <p>방 안에 틀어박혀 가족에게 기대 사는 삶을 '피를 빠는 모기'에 빗대어, 블랙코미디로 풀어낸 애니메이션.</p>
     </div>
   </div>
 </aside>
@@ -37,10 +33,79 @@
 <!-- ===== 오른쪽: 이미지 (스크롤) =====
      흰 박스 <div class="gallery-item"></div> 를 <img class="gallery-item" src="assets/..." alt="..." /> 로 바꾸면 됩니다 -->
 <main class="gallery">
-  <div class="gallery-item"></div>
-  <div class="gallery-item"></div>
-  <div class="gallery-item"></div>
+  <!-- 유튜브: 처음엔 썸네일만 보여주고, 누르면 플레이어 불러오기 (사이트 가볍게) -->
+  <button class="gallery-item yt" type="button" data-yt="GB7EbqNEWlU" aria-label="How Do I Kill A Mosquito,,, 영상 재생">
+    <img src="https://i.ytimg.com/vi_webp/GB7EbqNEWlU/maxresdefault.webp" alt="" loading="lazy" />
+    <span class="yt-play" aria-hidden="true"></span>
+  </button>
+
+  <!-- 하이라이트 01 영상 + 스틸컷 3 (한 줄에 두 개) -->
+  <div class="gallery-row">
+    <div class="gallery-item gallery-video">
+      <video data-src="assets/work/work1/01/mp4/highlight_01.mp4" poster="assets/work/work1/01/mp4/highlight_01_poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+    </div>
+    <img src="assets/work/work1/01/still_03.webp" alt="How Do I Kill A Mosquito,,, 스틸컷 3" width="1280" height="720" loading="lazy" />
+  </div>
+
+  <!-- 하이라이트 02 -->
+  <div class="gallery-item gallery-video">
+    <video data-src="assets/work/work1/01/mp4/highlight_02.mp4" poster="assets/work/work1/01/mp4/highlight_02_poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+  </div>
+
+  <!-- 하이라이트 03 → 04 이어서 재생 (같은 자리) -->
+  <div class="gallery-item gallery-video" data-sequence>
+    <video data-src="assets/work/work1/01/mp4/highlight_03.mp4" poster="assets/work/work1/01/mp4/highlight_03_poster.webp" muted playsinline preload="none" aria-hidden="true"></video>
+    <video data-src="assets/work/work1/01/mp4/highlight_04.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+  </div>
+
+  <!-- 스틸컷 8, 9, 10 (한 줄에 세 장) -->
+  <div class="gallery-row gallery-row--3">
+    <img src="assets/work/work1/01/still_08.webp" alt="How Do I Kill A Mosquito,,, 스틸컷 8" width="960" height="540" loading="lazy" />
+    <img src="assets/work/work1/01/still_09.webp" alt="How Do I Kill A Mosquito,,, 스틸컷 9" width="960" height="540" loading="lazy" />
+    <img src="assets/work/work1/01/still_10.webp" alt="How Do I Kill A Mosquito,,, 스틸컷 10" width="960" height="540" loading="lazy" />
+  </div>
+
+  <!-- 하이라이트 05 -->
+  <div class="gallery-item gallery-video">
+    <video data-src="assets/work/work1/01/mp4/highlight_05.mp4" poster="assets/work/work1/01/mp4/highlight_05_poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+  </div>
+
+  <!-- 하이라이트 06 -->
+  <div class="gallery-item gallery-video">
+    <video data-src="assets/work/work1/01/mp4/highlight_06.mp4" poster="assets/work/work1/01/mp4/highlight_06_poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+  </div>
+
+  <!-- 시트 1~4 (한 줄에 두 장, 비율이 달라도 높이 맞춤: --r = 가로/세로) -->
+  <div class="gallery-sheets">
+  <div class="gallery-row gallery-row--fit">
+    <img style="--r:1.6" src="assets/work/work1/01/sheet_01.webp" alt="How Do I Kill A Mosquito,,, 시트 1" width="1400" height="875" loading="lazy" />
+    <img style="--r:1.778" src="assets/work/work1/01/sheet_04.webp" alt="How Do I Kill A Mosquito,,, 시트 4" width="1400" height="788" loading="lazy" />
+  </div>
+  <div class="gallery-row gallery-row--fit">
+    <img style="--r:1.778" src="assets/work/work1/01/sheet_02.webp" alt="How Do I Kill A Mosquito,,, 시트 2" width="1400" height="788" loading="lazy" />
+    <img style="--r:1.778" src="assets/work/work1/01/sheet_03.webp" alt="How Do I Kill A Mosquito,,, 시트 3" width="1400" height="788" loading="lazy" />
+  </div>
+  </div>
+
+  <!-- 작업 과정 (WIP) 1~5: 한 줄 가로 스크롤 -->
+  <div class="gallery-scroll" tabindex="0" role="region" aria-label="작업 과정 이미지 (가로 스크롤)">
+    <img src="assets/work/work1/01/wip_01.webp" alt="작업 과정 1" width="800" height="450" loading="lazy" />
+    <img src="assets/work/work1/01/wip_02.webp" alt="작업 과정 2" width="800" height="450" loading="lazy" />
+    <img src="assets/work/work1/01/wip_03.webp" alt="작업 과정 3" width="800" height="450" loading="lazy" />
+    <img src="assets/work/work1/01/wip_04.webp" alt="작업 과정 4" width="800" height="450" loading="lazy" />
+    <img src="assets/work/work1/01/wip_05.webp" alt="작업 과정 5" width="800" height="450" loading="lazy" />
+  </div>
 </main>
+
+<script src="js/youtube.js" defer></script>
+<script src="js/gallery-video.js" defer></script>
+
+<!-- 오른쪽 아래 캐릭터: 평소엔 눈 깜빡, 마우스 올리면 점프, 누르면 맨 위로 -->
+<button class="to-top" type="button" aria-label="맨 위로 가기" title="맨 위로">
+  <img src="assets/main/ncerogo.webp" alt="" width="360" height="343" />
+  <img class="character-blink" src="assets/main/ncerogo_closeeyes.webp" alt="" width="360" height="343" />
+</button>
+<script src="js/to-top.js" defer></script>
 
 </body>
 </html>

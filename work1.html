@@ -66,13 +66,14 @@
   </a>
 </main>
 
-<!-- 왼쪽 아래 캐릭터 (점프 + 눈 깜빡임) -->
-<div class="corner-character" aria-hidden="true">
-  <img src="assets/main/ncerogo.webp" alt="" />
-  <img class="character-blink" src="assets/main/ncerogo_closeeyes.webp" alt="" />
-</div>
+<!-- 오른쪽 아래 캐릭터 (모든 WORK 페이지 공통): 평소엔 눈 깜빡, 마우스 올리면 점프, 누르면 맨 위로 -->
+<button class="to-top" type="button" aria-label="맨 위로 가기" title="맨 위로">
+  <img src="assets/main/ncerogo.webp" alt="" width="360" height="343" />
+  <img class="character-blink" src="assets/main/ncerogo_closeeyes.webp" alt="" width="360" height="343" />
+</button>
 
 <script src="js/menu.js"></script>
+<script src="js/to-top.js" defer></script>
 <script src="js/work-list.js"></script>
 
 </body>

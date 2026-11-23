@@ -6,7 +6,7 @@
 <title>Work 1-02 — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,400;1,500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@1,700&family=Ubuntu:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/common.css" />
 <link rel="stylesheet" href="css/project.css" />
 </head>
@@ -23,12 +23,7 @@
     <h1 class="project-title">작품 제목 1-02</h1>
     <p class="project-year">2025</p>
 
-    <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="desc" aria-label="설명 펼치기"
-            onclick="const open = this.getAttribute('aria-expanded') === 'true'; this.setAttribute('aria-expanded', !open); document.getElementById('desc').hidden = open;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>
-    </button>
-
-    <div class="project-desc" id="desc" hidden>
+    <div class="project-desc" id="desc">
       <p>작품 설명을 여기에 적어주세요.</p>
     </div>
   </div>
@@ -41,6 +36,13 @@
   <div class="gallery-item"></div>
   <div class="gallery-item"></div>
 </main>
+
+<!-- 오른쪽 아래 캐릭터: 평소엔 눈 깜빡, 마우스 올리면 점프, 누르면 맨 위로 -->
+<button class="to-top" type="button" aria-label="맨 위로 가기" title="맨 위로">
+  <img src="assets/main/ncerogo.webp" alt="" width="360" height="343" />
+  <img class="character-blink" src="assets/main/ncerogo_closeeyes.webp" alt="" width="360" height="343" />
+</button>
+<script src="js/to-top.js" defer></script>
 
 </body>
 </html>

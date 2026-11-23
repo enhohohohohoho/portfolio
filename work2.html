@@ -43,9 +43,9 @@
   </nav>
 </header>
 
-<!-- ===== 작업 목록 =====
-     썸네일: <span class="work-entry-thumb"></span> 을 <img class="work-entry-thumb" src="assets/..." alt="..." /> 로 바꾸면 됩니다 -->
-<main class="work-grid">
+<!-- ===== 작업 목록 (WORK 1과 같은 세로 한 줄 배치) =====
+     썸네일: <span class="work-entry-thumb"></span> 안에 <img src="assets/..." alt="..." /> 를 넣으면 됩니다 -->
+<main class="work-list">
   <a class="work-entry" href="work2-01.html">
     <span class="work-entry-label">[01]</span>
     <span class="work-entry-thumb"></span>
@@ -60,20 +60,16 @@
     <span class="work-entry-label">[03]</span>
     <span class="work-entry-thumb"></span>
   </a>
-
-  <a class="work-entry" href="work2-04.html">
-    <span class="work-entry-label">[04]</span>
-    <span class="work-entry-thumb"></span>
-  </a>
 </main>
 
-<!-- 왼쪽 아래 캐릭터 (점프 + 눈 깜빡임) -->
-<div class="corner-character" aria-hidden="true">
-  <img src="assets/main/ncerogo.webp" alt="" />
-  <img class="character-blink" src="assets/main/ncerogo_closeeyes.webp" alt="" />
-</div>
+<!-- 오른쪽 아래 캐릭터 (모든 WORK 페이지 공통): 평소엔 눈 깜빡, 마우스 올리면 점프, 누르면 맨 위로 -->
+<button class="to-top" type="button" aria-label="맨 위로 가기" title="맨 위로">
+  <img src="assets/main/ncerogo.webp" alt="" width="360" height="343" />
+  <img class="character-blink" src="assets/main/ncerogo_closeeyes.webp" alt="" width="360" height="343" />
+</button>
 
 <script src="js/menu.js"></script>
+<script src="js/to-top.js" defer></script>
 
 </body>
 </html>

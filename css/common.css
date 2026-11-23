@@ -145,3 +145,52 @@ body {
   .character-blink { animation: none; }
 }
 
+/* ===== 오른쪽 아래 캐릭터 (맨 위로 가기) — 모든 WORK 페이지 공통 =====
+   평소: 눈만 깜빡 (common.css) / 마우스 올리면: 천천히 점프 / 누르면: 맨 위로 */
+.to-top {
+  position: fixed;
+  right: 16px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.to-top img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (hover: hover) {
+  .to-top:hover { animation: to-top-hop 3s ease-in-out infinite; }
+}
+
+.to-top:focus { outline: none; }
+.to-top:focus-visible { outline: 2px solid var(--accent, var(--red));  /* 목록 페이지엔 --accent 없음 → 빨강 */ outline-offset: 4px; border-radius: 4px; }
+
+/* 호버 점프: 한 주기 3초 = 점프(약 1.4초) + 쉬기 */
+@keyframes to-top-hop {
+  0%   { transform: translateY(0)    scale(1, 1); }
+  7%   { transform: translateY(0)    scale(1.08, 0.9); }   /* 웅크리기 */
+  21%  { transform: translateY(-40%) scale(0.95, 1.06); }  /* 점프 */
+  35%  { transform: translateY(0)    scale(1.06, 0.92); }  /* 착지 */
+  47%  { transform: translateY(0)    scale(1, 1); }
+  100% { transform: translateY(0)    scale(1, 1); }        /* 쉬기 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top:hover { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .to-top { right: 10px; width: 42px; height: 42px; }
+}
