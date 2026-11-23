@@ -1,4 +1,4 @@
-/* ===== 서브 페이지 (WORK 1, WORK 2 등) — 상단 메뉴 + 작업 썸네일 ===== */
+/* ===== 서브 페이지 (WORK, OTHER 등) — 상단 메뉴 + 작업 썸네일 ===== */
 :root {
   /* 서브 페이지는 버튼이 메인보다 조금 작음 */
   --btn-w: 80px;
@@ -9,8 +9,7 @@
 }
 
 /* 페이지별 배경색 */
-body.theme-work1 { --bg: #b2c3d5; }
-body.theme-work2 { --bg: #00a3b3; }
+body.theme-work1 { --bg: #00a4b2; }
 
 body {
   min-height: 100vh;
@@ -35,14 +34,13 @@ body {
   gap: 37px;
 }
 
-/* ----- 썸네일 호버 시 배경 (포토샵 '제외' 합성, 같은 이미지 2겹) ----- */
+/* ----- 썸네일 호버 시 배경 (합성 없이 이미지 그대로) ----- */
 .hover-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   background-size: cover;
   background-position: center;
-  mix-blend-mode: exclusion;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s ease;
@@ -51,8 +49,7 @@ body {
 .hover-bg.is-visible { opacity: 1; }
 
 /* 배경보다 위에 오도록 */
-.work-list,
-.work-grid { position: relative; z-index: 1; }
+.work-list { position: relative; z-index: 1; }
 
 /* ----- 작업 썸네일 공통 ----- */
 .work-entry {
@@ -81,13 +78,13 @@ body {
   letter-spacing: -0.03em;  /* 제목만 글자 사이 좁게 */
 }
 
-/* 호버: 번호 + 제목 굵게, 뒤에 흰 사각형 배경 (고정폭 폰트라 굵어져도 글자 폭은 그대로) */
+/* 호버: 번호 + 제목 굵게, 뒤에 #00cfe1 사각형 배경 (고정폭 폰트라 굵어져도 글자 폭은 그대로) */
 .work-entry-label { transition: color 0.15s, background-color 0.15s; }
 
 .work-entry:hover .work-entry-label,
 .work-entry:focus-visible .work-entry-label {
   font-weight: 600;
-  background: #fff;
+  background: #00cfe1;
 }
 
 /* 썸네일 상자 (안에 이미지 + 호버 영상, 없으면 흰 박스) */
@@ -134,6 +131,12 @@ body {
   color: var(--red);
 }
 
+/* 호버: 썸네일 아래 태그 테두리도 제목과 같은 빨간색 */
+.work-entry .tag { transition: border-color 0.15s; }
+
+.work-entry:hover .tag,
+.work-entry:focus-visible .tag { border-color: var(--red); }
+
 .work-entry:focus-visible { outline: none; }
 
 /* ----- WORK 1: 오른쪽 한 줄 목록 ----- */
@@ -146,19 +149,6 @@ body {
   padding: 183px 0 120px;
 }
 
-/* ----- WORK 2: 가운데 2열 그리드 ----- */
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: 8.9%;
-  row-gap: 58px;
-  width: 68.2%;
-  margin: 0 auto;
-  padding: 183px 0 120px;
-}
-
-.work-grid .work-entry-thumb { aspect-ratio: 432 / 313; }
-
 /* ===== 반응형 ===== */
 
 /* 태블릿 */
@@ -167,7 +157,6 @@ body {
   .topnav-right { gap: 16px; }
 
   .work-list { margin-left: auto; margin-right: 6%; width: 52%; padding-top: 140px; }
-  .work-grid { width: auto; margin: 0 6%; column-gap: 32px; padding-top: 140px; }
 }
 
 /* 모바일 */
@@ -183,8 +172,7 @@ body {
   .topnav { left: 16px; right: 16px; }
   .topnav-right { gap: 6px; }
 
-  .work-list,
-  .work-grid {
+  .work-list {
     display: flex;
     flex-direction: column;
     gap: 36px;

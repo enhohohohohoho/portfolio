@@ -2,7 +2,7 @@
    - 화면 배경에 작품 배경 이미지(data-bg)를 꽉 차게 (제외 합성 2겹)
    - 썸네일 이미지가 영상으로 바뀌어 재생 (영상은 처음 호버할 때만 불러옴) */
 (function () {
-  var bgs = document.querySelectorAll('.hover-bg');  // 같은 이미지 2겹
+  var bgs = document.querySelectorAll('.hover-bg');  // 배경 레이어 (지금은 1겹)
   var canHover = window.matchMedia('(hover: hover)').matches;
 
   document.querySelectorAll('.work-entry').forEach(function (entry) {
