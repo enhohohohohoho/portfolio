@@ -1,16 +1,16 @@
 /* ===== ABOUT 페이지 — 벽돌 벽 + 바닥 + 소개 =====
    시안 기준 화면 너비 1456px. --u = 화면 너비의 1% (폰에서는 최소 4px) */
 body.theme-about {
-  --bg: #1f3a2d;
+  --bg: #244e87;
   --u: max(1vw, 4px);
-  --label-bg: #3b1ee6;
-  --label-text: #f3ec9c;
+  --label-bg: #4f204d;   /* 자주색 글상자 */
+  --label-text: #f9e84f;  /* 노란 글자 */
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
   overflow-x: hidden;
-  /* 바닥: 진초록 → 아래로 갈수록 올리브 */
-  background: linear-gradient(to bottom, #1d382b 0%, #213b2c 55%, #2f4128 78%, #4a4a2b 100%);
+  /* 바닥: 파랑 → 맨 아래에서 회청색으로 (시안 색에서 채도 +10) */
+  background: linear-gradient(to bottom, #1c4c8e 0%, #1d5291 55%, #1c5087 72%, #1d4f81 83%, #2d5378 91%, #465a73 100%);
 }
 
 /* ----- 벽 (화면 맨 위, 스크롤하면 같이 올라감) -----
@@ -73,6 +73,7 @@ body.theme-about {
 }
 
 .nce video {
+  transform: rotate(5deg);  /* 오른쪽(시계 방향)으로 5도 */
   display: block;
   width: 100%;
   height: 100%;
@@ -134,7 +135,7 @@ body.theme-about {
   flex: none;
   width: 1.6em;
   height: 1.3em;
-  color: #c9c2ff;
+  color: #69e4c1;  /* 아이콘: 민트 */
 }
 
 .about-contact a {
