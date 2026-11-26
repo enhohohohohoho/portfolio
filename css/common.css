@@ -38,6 +38,7 @@ body {
   font-size: var(--btn-font);
   line-height: calc(var(--btn-h) - 2px);
   letter-spacing: 0.02em;
+  text-indent: 0.02em;  /* 마지막 글자 뒤 자간만큼 왼쪽으로 쏠리는 것 보정 → 하위 버튼 글자와 가운데 맞춤 */
   text-align: center;
   text-decoration: none;
   color: #fff;
@@ -110,6 +111,8 @@ body {
   line-height: var(--sub-h);
   text-align: center;
   font-size: var(--sub-font);
+  letter-spacing: 0.02em;  /* 위 버튼과 같은 자간 */
+  text-indent: 0.02em;
   color: var(--sub-text);
   text-decoration: none;
   background: var(--sub-bg);

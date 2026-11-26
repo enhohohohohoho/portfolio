@@ -1,0 +1,126 @@
+/* ===== ABOUT 페이지 — 벽돌 벽 + 바닥 + 소개 =====
+   시안 기준 화면 너비 1456px. --u = 화면 너비의 1% (폰에서는 최소 4px) */
+body.theme-about {
+  --bg: #1f3a2d;
+  --u: max(1vw, 4px);
+  --label-bg: #3b1ee6;
+  --label-text: #f3ec9c;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  /* 바닥: 진초록 → 아래로 갈수록 올리브 */
+  background: linear-gradient(to bottom, #1d382b 0%, #213b2c 55%, #2f4128 78%, #4a4a2b 100%);
+}
+
+/* ----- 벽 (화면 맨 위, 스크롤하면 같이 올라감) -----
+   벽돌.webp 한 장. 화면 폭에 맞춤 → 시안(1456px)에서 시안과 같은 크기, 큰 모니터에선 비율대로 커짐.
+   1024px보다 좁은 화면에선 1024px 크기를 유지하고 가운데(꺾이는 부분)가 보이게 양옆을 잘라냄 */
+/* 좁은 화면에서 이미지 양옆이 넘쳐도 가로 스크롤이 안 생기게 잘라주는 틀 */
+.walls-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.walls {
+  position: relative;
+  left: 50%;
+  z-index: 0;
+  display: block;
+  width: max(100vw, 1024px);
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ----- 소개 ----- */
+.about {
+  position: relative;
+  z-index: 1;
+  width: calc(40 * var(--u));
+  margin-left: calc(9.8 * var(--u));
+  padding: max(calc(12.6 * var(--u)), 90px) 0 calc(60px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: "Questrial", "Noto Sans KR", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(12px, 0.92vw, 17px);
+  letter-spacing: 0.1em;
+  line-height: 1.75;
+  color: var(--label-text);
+}
+
+/* 이미지/영상 자리 (흰 박스) — 나중에 <img>/<video> 넣으면 됨 */
+.about-media {
+  display: block;
+  width: calc(26.2 * var(--u));
+  max-width: 100%;
+  aspect-ratio: 382 / 193;
+  background: #fff;
+  object-fit: cover;
+  margin-bottom: calc(3 * var(--u));
+}
+
+/* 파란 띠 글상자 (글자 길이만큼만) */
+.about-label {
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 calc(1.55 * var(--u));
+  padding: 0.25em 1.15em 0.2em 0.9em;
+  background: var(--label-bg);
+}
+
+.about-label p { margin: 0; }
+.about-label p:lang(ko),
+.about-label [lang="ko"] { font-family: "Noto Sans KR", sans-serif; font-weight: 300; letter-spacing: 0.06em; }
+
+/* 연락처: 아이콘 + 글자 */
+.about-contact {
+  list-style: none;
+  padding: 0.25em 1.4em 0.2em 0.6em;
+}
+
+.about-contact li { display: flex; align-items: center; gap: 0.75em; }
+
+.about-contact svg {
+  flex: none;
+  width: 1.6em;
+  height: 1.3em;
+  color: #c9c2ff;
+}
+
+.about-contact a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.about-contact a:hover,
+.about-contact a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  outline: none;
+}
+
+/* ===== 반응형 ===== */
+
+/* 폰 + 태블릿 세로: 소개를 화면 폭에 맞춰서 */
+@media (max-width: 640px), (max-width: 1024px) and (orientation: portrait) {
+  .about {
+    width: auto;
+    margin: 0 16px;
+    padding-top: max(calc(22 * var(--u)), 110px);
+    font-size: 13px;
+  }
+
+  .about-media { width: 100%; margin-bottom: 28px; }
+  .about-label { margin-bottom: 14px; }
+}
