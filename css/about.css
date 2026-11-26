@@ -39,6 +39,46 @@ body.theme-about {
   user-select: none;
 }
 
+/* ----- 오른쪽 큰 캐릭터 영상 (시안 위치: 오른쪽 벽 앞, 화면 오른쪽 절반) ----- */
+.nce {
+  position: absolute;
+  top: calc(10 * var(--u));
+  left: calc(52 * var(--u));
+  z-index: 1;
+  width: calc(41 * var(--u));  /* 영상 높이는 이전과 같게 */
+  aspect-ratio: 1164 / 1200;
+  pointer-events: none;
+}
+
+/* 처음 들어올 때: 화면 오른쪽 밖에서 보드 타고 스윽 미끄러져 들어와서, 살짝 지나쳤다 멈춤 */
+.nce { animation: nce-ride-in 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+
+@keyframes nce-ride-in {
+  0%   { transform: translateX(110vw) rotate(-4deg); }
+  70%  { transform: translateX(-2%) rotate(-1deg); }
+  85%  { transform: translateX(0.6%) rotate(0.6deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nce { animation: none; }
+}
+
+/* 사파리가 자동재생을 막았을 때 뜨는 큰 재생 버튼 숨기기 (배경 장식 영상이라) */
+.nce video::-webkit-media-controls,
+.nce video::-webkit-media-controls-start-playback-button,
+.nce video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+.nce video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 /* ----- 소개 ----- */
 .about {
   position: relative;
@@ -122,5 +162,14 @@ body.theme-about {
   }
 
   .about-media { width: 100%; margin-bottom: 28px; }
+
+  /* 좁은 화면: 캐릭터를 소개 글 아래로 (글을 가리지 않게) */
+  .nce {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(80%, 420px);
+    margin: 0 auto calc(40px + env(safe-area-inset-bottom, 0px));
+  }
   .about-label { margin-bottom: 14px; }
 }
