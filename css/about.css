@@ -3,8 +3,6 @@
 body.theme-about {
   --bg: #244e87;
   --u: max(1vw, 4px);
-  --label-bg: #4f204d;   /* 자주색 글상자 */
-  --label-text: #f9e84f;  /* 노란 글자 */
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
@@ -42,10 +40,10 @@ body.theme-about {
 /* ----- 오른쪽 큰 캐릭터 영상 (시안 위치: 오른쪽 벽 앞, 화면 오른쪽 절반) ----- */
 .nce {
   position: absolute;
-  top: calc(10 * var(--u));
-  left: calc(52 * var(--u));
+  top: calc(6.1 * var(--u));
+  left: calc(51.4 * var(--u));
   z-index: 1;
-  width: calc(41 * var(--u));  /* 영상 높이는 이전과 같게 */
+  width: calc(48.2 * var(--u));  /* 시안 website006_12 크기 */
   aspect-ratio: 1164 / 1200;
   pointer-events: none;
 }
@@ -80,75 +78,124 @@ body.theme-about {
   object-fit: contain;
 }
 
-/* ----- 소개 ----- */
+/* ----- 소개 (시안 1920px 기준: --s = 화면 너비의 1%) ----- */
 .about {
+  --s: max(1vw, 10px);
+  --ink: #ebfd98;          /* 연노랑 글자 */
+  --paper: #020047;        /* 남색 띠 */
   position: relative;
   z-index: 1;
-  width: calc(40 * var(--u));
-  margin-left: calc(9.8 * var(--u));
-  padding: max(calc(12.6 * var(--u)), 90px) 0 calc(60px + env(safe-area-inset-bottom, 0px));
+  width: max-content;
+  max-width: calc(100% - 9.9 * var(--s) - 16px);
+  margin-left: calc(9.9 * var(--s));
+  padding: max(calc(15.2 * var(--s)), 100px) 0 calc(60px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   font-family: "Questrial", "Noto Sans KR", sans-serif;
   font-style: normal;
   font-weight: 400;
-  font-size: clamp(12px, 0.92vw, 17px);
+  font-size: calc(0.89 * var(--s));
   letter-spacing: 0.1em;
-  line-height: 1.75;
-  color: var(--label-text);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;  /* 어두운 바탕 위 밝은 글자가 굵어 보이지 않게 */
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* 이미지/영상 자리 (흰 박스) — 나중에 <img>/<video> 넣으면 됨 */
-.about-media {
-  display: block;
-  width: calc(26.2 * var(--u));
-  max-width: 100%;
-  aspect-ratio: 382 / 193;
-  background: #fff;
-  object-fit: cover;
-  margin-bottom: calc(3 * var(--u));
+/* 큰 제목 "nice cream" */
+.about-title {
+  margin: 0 0 calc(2.4 * var(--s));
+  padding: calc(0.28 * var(--s)) calc(0.6 * var(--s)) calc(0.34 * var(--s)) calc(0.82 * var(--s));
+  background: var(--paper);
+  font-family: "Anton", "Impact", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: calc(3.9 * var(--s));
+  line-height: 0.9;
+  letter-spacing: 0;
+  color: var(--ink);
 }
 
-/* 파란 띠 글상자 (글자 길이만큼만) */
+/* 남색 띠 글상자 */
 .about-label {
   max-width: 100%;
-  box-sizing: border-box;
-  margin: 0 0 calc(1.55 * var(--u));
-  padding: 0.25em 1.15em 0.2em 0.9em;
-  background: var(--label-bg);
+  margin: 0;
+  padding: 0.17em 0.3em 0.13em 0.88em;
+  background: var(--paper);
+  line-height: 1.3;
 }
 
-.about-label p { margin: 0; }
-.about-label p:lang(ko),
-.about-label [lang="ko"] { font-family: "Noto Sans KR", sans-serif; font-weight: 300; letter-spacing: 0.06em; }
+.about > .about-label { padding-right: 1.85em; }
 
-/* 연락처: 아이콘 + 글자 */
+.about-label:lang(ko) { font-family: "Noto Sans KR", sans-serif; font-weight: 300; letter-spacing: 0.06em; }
+
+/* 영어·한글 띠: 같은 길이 */
+.about-intro {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.57 * var(--s));
+  max-width: 100%;
+  margin-top: calc(1.6 * var(--s));
+}
+
+/* ----- 연락처 버튼 (남색 입체 버튼 + 분홍 글자, 호버하면 눌림) ----- */
 .about-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(0.8 * var(--s));
+  margin: calc(4.2 * var(--s)) 0 0 calc(0.26 * var(--s));
+  padding: 0;
   list-style: none;
-  padding: 0.25em 1.4em 0.2em 0.6em;
 }
 
-.about-contact li { display: flex; align-items: center; gap: 0.75em; }
-
-.about-contact svg {
-  flex: none;
-  width: 1.6em;
-  height: 1.3em;
-  color: #69e4c1;  /* 아이콘: 민트 */
-}
-
-.about-contact a {
-  color: inherit;
+.contact-btn {
+  display: flex;
+  align-items: center;
+  gap: calc(0.4 * var(--s));
+  height: calc(2.78 * var(--s));
+  padding: 0 calc(0.72 * var(--s)) 0 calc(0.62 * var(--s));
+  border: 1px solid #1d2531;
+  border-radius: 3px;
+  background: linear-gradient(#060a52, #020047 45%, #020040);
+  color: #ee79c7;
   text-decoration: none;
+  white-space: nowrap;
+  font-family: "Anton", "Impact", "Arial Narrow", sans-serif;
+  font-size: calc(1.17 * var(--s));
+  line-height: 1;
+  letter-spacing: 0;
+  /* 볼록: 위·왼쪽 파랗게 밝고, 오른쪽·아래 어둡게 */
+  box-shadow:
+    inset 3px 0 1px #14327a,
+    inset 0 3px 4px #10287a,
+    inset -4px -4px 3px #010020,
+    1px 2px 2px rgba(0, 0, 0, 0.45);
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, filter 0.08s;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.about-contact a:hover,
-.about-contact a:focus-visible {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.contact-icon { display: block; flex: none; width: auto; }
+.contact-icon--insta { height: calc(1.88 * var(--s)); }
+.contact-icon--mail { height: calc(1.46 * var(--s)); }
+
+/* 호버/누름: 버튼이 오른쪽 아래로 쑥 들어가고, 밝은 테두리가 안쪽 그림자로 바뀜 */
+.contact-btn:hover,
+.contact-btn:focus-visible {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 3px 3px 5px #000016,
+    inset -2px -2px 2px #10287a,
+    0 0 0 rgba(0, 0, 0, 0);
+  filter: brightness(0.95);
   outline: none;
+}
+
+.contact-btn:active {
+  transform: translate(2px, 3px);
+  filter: brightness(0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-btn { transition: none; }
 }
 
 /* ===== 반응형 ===== */
@@ -156,13 +203,20 @@ body.theme-about {
 /* 폰 + 태블릿 세로: 소개를 화면 폭에 맞춰서 */
 @media (max-width: 640px), (max-width: 1024px) and (orientation: portrait) {
   .about {
+    --s: min(3.2vw, 13px);
     width: auto;
+    max-width: none;
     margin: 0 16px;
     padding-top: max(calc(22 * var(--u)), 110px);
     font-size: 13px;
   }
 
-  .about-media { width: 100%; margin-bottom: 28px; }
+  .about-title { font-size: min(13vw, 56px); padding: 4px 12px 6px 10px; margin-bottom: 24px; }
+  .about-intro { gap: 6px; margin-top: 16px; }
+  .about-contact { margin-top: 32px; gap: 12px; }
+  .contact-btn { height: 46px; font-size: 21px; padding: 0 12px 0 10px; gap: 8px; }
+  .contact-icon--insta { height: 31px; }
+  .contact-icon--mail { height: 24px; }
 
   /* 좁은 화면: 캐릭터를 소개 글 아래로 (글을 가리지 않게) */
   .nce {
@@ -172,5 +226,4 @@ body.theme-about {
     width: min(80%, 420px);
     margin: 0 auto calc(40px + env(safe-area-inset-bottom, 0px));
   }
-  .about-label { margin-bottom: 14px; }
 }
