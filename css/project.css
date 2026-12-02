@@ -184,6 +184,23 @@ img.gallery-item { aspect-ratio: auto; height: auto; }
 .gallery-scroll::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
 .gallery-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+/* 스토리보드 격자: 가로 스크롤 없이 전부 보이게 (컴퓨터 5칸 × 4줄 → 폰 2칸) */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.gallery-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 4px; }
+}
+
 /* 자동재생 영상 칸 (16:9) */
 .gallery-item.gallery-video {
   position: relative;
