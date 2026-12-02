@@ -51,7 +51,7 @@ body.theme-about {
 .nce {
   position: absolute;
   top: calc(6.83 * var(--u));
-  left: calc(49.45 * var(--u));  /* 시안 위치에서 캐릭터 폭의 4%만큼 왼쪽 */
+  left: calc(50.66 * var(--u));  /* 시안 website006_19 위치 */
   z-index: 1;
   width: calc(44.13 * var(--u));  /* 시안 website006_18: 첫 장면(포스터) 기준으로 머리 위치·크기 맞춤 */
   aspect-ratio: 1164 / 1200;
@@ -96,9 +96,9 @@ body.theme-about {
   position: relative;
   z-index: 1;
   width: max-content;
-  max-width: calc(100% - 6.95 * var(--s) - 16px);
-  margin-left: calc(6.95 * var(--s));
-  padding: max(calc(12.55 * var(--s)), 90px) 0 calc(60px + env(safe-area-inset-bottom, 0px));
+  max-width: calc(100% - 6.06 * var(--s) - 16px);
+  margin-left: calc(6.06 * var(--s));
+  padding: max(calc(15.13 * var(--s)), 90px) 0 calc(60px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -132,7 +132,7 @@ body.theme-about {
   line-height: 1.3;
 }
 
-.about > .about-label { padding-right: 1.85em; }
+.about > .about-label { padding-right: 1.85em; letter-spacing: 0.13em; }
 
 .about-label:lang(ko) { font-family: "Noto Sans KR", sans-serif; font-weight: 300; letter-spacing: 0.06em; }
 
@@ -145,26 +145,29 @@ body.theme-about {
   display: flex;
   flex-direction: column;
   gap: calc(1.51 * var(--s));
-  width: calc(33.86 * var(--s));
+  width: calc(33.38 * var(--s));
   max-width: 100%;
   margin-top: calc(1.51 * var(--s));
 }
 
 .about-intro .about-label {
-  padding: 0.45em 0.9em 0.5em 0.92em;
+  padding: 0.45em 0.4em 0.5em 0.92em;
   font-size: 0.96em;
   line-height: 1.32;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.082em;
 }
 
-.about-intro .about-label:lang(ko) { letter-spacing: 0.03em; word-break: keep-all; }
+.about-intro .about-label:lang(ko) { letter-spacing: 0.085em; word-break: keep-all; }
+
+/* 시안과 같은 줄바꿈 (넓은 화면에서만, 좁은 화면은 자연 줄바꿈) */
+.br-wide { display: inline; }
 
 /* ----- 연락처 버튼 (남색 입체 버튼 + 연노랑 글자)
    호버: 쑥 눌리면서 색 반전 → 노란 버튼 + 남색 글자·아이콘 ----- */
 .about-contact {
   display: flex;
   flex-wrap: wrap;
-  gap: calc(0.8 * var(--s));
+  gap: calc(1.55 * var(--s));
   margin: calc(3.4 * var(--s)) 0 0 calc(0.4 * var(--s));
   padding: 0;
   list-style: none;
@@ -180,15 +183,19 @@ body.theme-about {
   align-items: center;
   gap: calc(0.48 * var(--s));
   height: calc(2.8 * var(--s));
-  padding: 0 calc(0.72 * var(--s)) 0 calc(0.62 * var(--s));
+  padding: 0 calc(0.6 * var(--s)) 0 calc(0.55 * var(--s));
   border: 1px solid #0f1a33;
   border-radius: 4px;
   background: var(--btn-bg);
   color: var(--btn-fg);
   text-decoration: none;
   white-space: nowrap;
-  font-family: "Anton", "Impact", "Arial Narrow", sans-serif;
-  font-size: calc(1.14 * var(--s));
+  /* 버튼 글자: 동글동글 기하학 고딕 굵은 기울임 (Poppins, 무료) */
+  font-family: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: calc(1.1 * var(--s));
+  -webkit-font-smoothing: antialiased;  /* 어두운 바탕에서 글자가 두꺼워 보이지 않게 */
   line-height: 1;
   letter-spacing: 0;
   /* 볼록: 위·왼쪽 파랗게 밝고, 오른쪽·아래 어둡게 */
@@ -257,8 +264,9 @@ body.theme-about {
   .about-title { margin-bottom: 28px; margin-left: -6px; }
   .about-title img { width: min(92vw, 420px); }
   .about-intro { width: auto; max-width: 560px; gap: 12px; margin-top: 14px; }
+  .br-wide { display: none; }
   .about-contact { margin-top: 32px; gap: 12px; }
-  .contact-btn { height: 46px; font-size: 21px; padding: 0 12px 0 10px; gap: 8px; }
+  .contact-btn { height: 46px; font-size: clamp(15px, 5vw, 18px); padding: 0 12px 0 10px; gap: 8px; }
   .contact-icon--insta { height: 31px; }
   .contact-icon--mail { height: 24px; }
 
